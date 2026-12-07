@@ -1,0 +1,45 @@
+# Deletion checks: no DKW slack, ranking by the lower bound l
+block: B5
+reps: 200
+xbig: 100000
+alpha: 0.1
+delta: 0.02
+K: 5
+B: 1000
+cells:
+- id: cert_G2_n20k_no_dkw
+  n: 20000
+  dgp: &id001
+    G0: 2.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  variant: no_dkw
+- id: trap_G3_n20k_no_dkw
+  n: 20000
+  dgp: &id002
+    G0: 3.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  variant: no_dkw
+- id: flat_G1_n20k_no_dkw
+  n: 20000
+  dgp: &id003
+    G0: 1.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  variant: no_dkw
+- id: cert_G2_n20k_rank_l
+  n: 20000
+  dgp: *id001
+  variant: rank_l
+- id: trap_G3_n20k_rank_l
+  n: 20000
+  dgp: *id002
+  variant: rank_l
+- id: flat_G1_n20k_rank_l
+  n: 20000
+  dgp: *id003
+  variant: rank_l

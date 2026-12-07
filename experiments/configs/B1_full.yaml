@@ -1,0 +1,297 @@
+# Main simulation grid (36 cells); 200 reps at n = 80k
+block: B1_full
+reps: 500
+xbig: 100000
+alpha: 0.1
+delta: 0.02
+K: 5
+B: 1000
+cells:
+- id: cert_G1_n20k
+  n: 20000
+  dgp:
+    G0: 1.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G2_n20k
+  n: 20000
+  dgp:
+    G0: 2.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G1.5_n20k
+  n: 20000
+  dgp:
+    G0: 1.5
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G3_n20k
+  n: 20000
+  dgp:
+    G0: 3.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: trap_G1_n20k
+  n: 20000
+  dgp:
+    G0: 1.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G2_n20k
+  n: 20000
+  dgp:
+    G0: 2.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G1.5_n20k
+  n: 20000
+  dgp:
+    G0: 1.5
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G3_n20k
+  n: 20000
+  dgp:
+    G0: 3.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: flat_G1_n20k
+  n: 20000
+  dgp:
+    G0: 1.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G2_n20k
+  n: 20000
+  dgp:
+    G0: 2.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G1.5_n20k
+  n: 20000
+  dgp:
+    G0: 1.5
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G3_n20k
+  n: 20000
+  dgp:
+    G0: 3.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G1_n5k
+  n: 5000
+  dgp:
+    G0: 1.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G2_n5k
+  n: 5000
+  dgp:
+    G0: 2.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G1.5_n5k
+  n: 5000
+  dgp:
+    G0: 1.5
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G3_n5k
+  n: 5000
+  dgp:
+    G0: 3.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: trap_G1_n5k
+  n: 5000
+  dgp:
+    G0: 1.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G2_n5k
+  n: 5000
+  dgp:
+    G0: 2.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G1.5_n5k
+  n: 5000
+  dgp:
+    G0: 1.5
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: trap_G3_n5k
+  n: 5000
+  dgp:
+    G0: 3.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 500
+- id: flat_G1_n5k
+  n: 5000
+  dgp:
+    G0: 1.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G2_n5k
+  n: 5000
+  dgp:
+    G0: 2.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G1.5_n5k
+  n: 5000
+  dgp:
+    G0: 1.5
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: flat_G3_n5k
+  n: 5000
+  dgp:
+    G0: 3.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 500
+- id: cert_G1_n80k
+  n: 80000
+  dgp:
+    G0: 1.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: cert_G2_n80k
+  n: 80000
+  dgp:
+    G0: 2.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: cert_G1.5_n80k
+  n: 80000
+  dgp:
+    G0: 1.5
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: cert_G3_n80k
+  n: 80000
+  dgp:
+    G0: 3.0
+    het: 1.2
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: trap_G1_n80k
+  n: 80000
+  dgp:
+    G0: 1.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 200
+- id: trap_G2_n80k
+  n: 80000
+  dgp:
+    G0: 2.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 200
+- id: trap_G1.5_n80k
+  n: 80000
+  dgp:
+    G0: 1.5
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 200
+- id: trap_G3_n80k
+  n: 80000
+  dgp:
+    G0: 3.0
+    het: 0.4
+    rho0: 0.5
+    rho1: 3.0
+  reps: 200
+- id: flat_G1_n80k
+  n: 80000
+  dgp:
+    G0: 1.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: flat_G2_n80k
+  n: 80000
+  dgp:
+    G0: 2.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: flat_G1.5_n80k
+  n: 80000
+  dgp:
+    G0: 1.5
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200
+- id: flat_G3_n80k
+  n: 80000
+  dgp:
+    G0: 3.0
+    het: 0.0
+    rho0: 0.5
+    rho1: 1.5
+  reps: 200

@@ -1,0 +1,48 @@
+# Ranking by s_b vs the CATE lower bound, paired replications
+block: B6
+reps: 300
+xbig: 100000
+alpha: 0.1
+delta: 0.02
+K: 5
+B: 1000
+cells:
+- id: flip_n40k_full
+  pair: flip_n40k
+  n: 40000
+  variant: full
+  dgp: &id001
+    G0: 2.0
+    het: 0.3
+    het2: 0.6
+    rho2: -5.0
+    rho0: 3.0
+    rho1: 0.0
+- id: flip_n40k_rank_l
+  pair: flip_n40k
+  n: 40000
+  variant: rank_l
+  dgp: *id001
+- id: flip_n80k_full
+  pair: flip_n80k
+  n: 80000
+  variant: full
+  dgp: *id001
+- id: flip_n80k_rank_l
+  pair: flip_n80k
+  n: 80000
+  variant: rank_l
+  dgp: *id001
+- id: seg_n80k_full
+  pair: seg_n80k
+  n: 80000
+  variant: full
+  dgp_class: segment
+  dgp: &id002
+    G0: 2.0
+- id: seg_n80k_rank_l
+  pair: seg_n80k
+  n: 80000
+  variant: rank_l
+  dgp_class: segment
+  dgp: *id002
