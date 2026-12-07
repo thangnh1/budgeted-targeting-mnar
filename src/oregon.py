@@ -24,6 +24,23 @@ def ipw_adv(pi, b, T, Y, e1):
     return float(v.mean()), float(v.std(ddof=1) / np.sqrt(len(v)))
 
 
+def design(X):
+    """One-hot week, standardized birth year, binary indicators; drops constant columns."""
+    cols, names = [], []
+    for j, f in enumerate(FEATS):
+        v = X[:, j]; u = np.unique(v)
+        if len(u) <= 1:
+            continue
+        if f == "week_list":
+            for w in u[1:]:
+                cols.append((v == w).astype(float)); names.append(f"week={int(w)}")
+        elif f == "birthyear_list":
+            cols.append((v - v.mean()) / v.std()); names.append("birthyear_std")
+        else:
+            cols.append((v == u[1]).astype(float)); names.append(f)
+    return np.column_stack(cols), names
+
+
 def load(root, outcome="ohp"):
     D = f"{root}/data/raw/oregon_dl/OHIE_Public_Use_Files/OHIE_Data/"
     rd = lambda f: pd.read_stata(D + f"oregonhie_{f}_vars.dta", convert_categoricals=False)

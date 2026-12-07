@@ -47,6 +47,32 @@ class Nuisance:
         return out
 
 
+class LogitNuisance(Nuisance):
+    """Same interface as Nuisance, with L2-regularized logistic regressions on standardized X."""
+
+    def __init__(self, C=1.0, seed=0):
+        self.C, self.seed = C, seed
+
+    def fit(self, X, T, R, Y):
+        from sklearn.linear_model import LogisticRegression
+        self.mu, self.sd = X.mean(0), X.std(0) + 1e-12
+        Z = (X - self.mu) / self.sd
+
+        def fit1(z, y):
+            if y.min() == y.max():
+                p = float(y.mean())
+                return lambda W: np.full(len(W), p)
+            m = LogisticRegression(C=self.C, max_iter=2000).fit(z, y)
+            return lambda W: m.predict_proba(W)[:, 1]
+
+        self.f = {}
+        for t in (0, 1):
+            it = T == t; ir = it & (R == 1)
+            fc, fq = fit1(Z[it], 1 - R[it]), fit1(Z[ir], Y[ir])
+            self.f[t] = (lambda W, fc=fc: fc((W - self.mu) / self.sd), lambda W, fq=fq: fq((W - self.mu) / self.sd))
+        return self
+
+
 def crossfit_predict(X, T, R, Y, K, seed, params=None):
     """K-fold cross-fitted (a_t, c_t) on the same sample."""
     n = len(X)
