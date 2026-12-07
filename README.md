@@ -26,6 +26,9 @@ experiments/
   run_oregon.py          Oregon benchmark (Section 7)
   aggregate_b7.py        Oregon summary
   oregon_fullsample.py   full-sample worst-case advantage estimates (Table 4)
+  oregon_halfsplit.py    intervals for a rule learned on one half, evaluated on the other
+  oregon_condor.py       conditional response-outcome odds ratios
+  local_power.py         power under local alternatives (Section 6)
   diag_seg.py            four-segment diagnostic (Section 6.4)
 ```
 
@@ -46,6 +49,7 @@ Simulations (Section 6). Each block writes `results/<block>/part-*.jsonl` and ca
 python experiments/run.py --block B1_full --workers 8    # main grid, 14,400 replications
 python experiments/aggregate_b1.py B1_full
 python experiments/power_table_b1.py
+python experiments/local_power.py
 python experiments/run.py --block B5 --workers 8          # deletion checks
 python experiments/run.py --block B6 --workers 8          # s_b vs lower-bound ranking
 python experiments/run.py --block B8_coverage --workers 8
@@ -70,6 +74,9 @@ python experiments/run_oregon.py --seeds 200
 python experiments/run_oregon.py --seeds 200 --b 0.3 --B 10000 --out B7_single_b
 python experiments/aggregate_b7.py results/B7/runs.jsonl
 for s in $(seq 0 49); do python experiments/oregon_fullsample.py --seed $s; done
+for s in $(seq 0 19); do python experiments/oregon_fullsample.py --seed $s --learner logit; done
+python experiments/oregon_halfsplit.py --splits 5
+python experiments/oregon_condor.py
 ```
 
 The data are not included in this repository. Please follow the NBER terms of use and cite Finkelstein et al. (2012) and Taubman et al. (2014) when using them.
