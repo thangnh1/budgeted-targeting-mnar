@@ -30,6 +30,7 @@ experiments/
   oregon_condor.py       conditional response-outcome odds ratios
   oregon_randomized.py   tie-key gap and learned randomized max-min rules
   local_power.py         power under local alternatives (Section 6)
+  power_decomp.py        oracle vs learned power near the frontier (Section 6)
   diag_seg.py            four-segment diagnostic (Section 6.4)
 ```
 
@@ -51,6 +52,7 @@ python experiments/run.py --block B1_full --workers 8    # main grid, 14,400 rep
 python experiments/aggregate_b1.py B1_full
 python experiments/power_table_b1.py
 python experiments/local_power.py
+python experiments/power_decomp.py      # after B1_full
 python experiments/run.py --block B5 --workers 8          # deletion checks
 python experiments/run.py --block B6 --workers 8          # s_b vs lower-bound ranking
 python experiments/run.py --block B8_coverage --workers 8
