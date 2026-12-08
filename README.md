@@ -28,6 +28,7 @@ experiments/
   oregon_fullsample.py   full-sample worst-case advantage estimates (Table 4)
   oregon_halfsplit.py    intervals for a rule learned on one half, evaluated on the other
   oregon_condor.py       conditional response-outcome odds ratios
+  oregon_randomized.py   tie-key gap and learned randomized max-min rules
   local_power.py         power under local alternatives (Section 6)
   diag_seg.py            four-segment diagnostic (Section 6.4)
 ```
@@ -78,6 +79,7 @@ for s in $(seq 0 49); do python experiments/oregon_fullsample.py --seed $s; done
 for s in $(seq 0 19); do python experiments/oregon_fullsample.py --seed $s --learner logit; done
 python experiments/oregon_halfsplit.py --splits 5
 python experiments/oregon_condor.py
+python experiments/oregon_randomized.py --splits 5
 ```
 
 The data are not included in this repository. Please follow the NBER terms of use and cite Finkelstein et al. (2012) and Taubman et al. (2014) when using them.
