@@ -71,6 +71,7 @@ Then
 
 ```
 python experiments/run_oregon.py --seeds 200
+python experiments/run_oregon.py --seeds 200 --strat draw --out B7_draw   # lottery draw as a covariate
 python experiments/run_oregon.py --seeds 200 --b 0.3 --B 10000 --out B7_single_b
 python experiments/aggregate_b7.py results/B7/runs.jsonl
 for s in $(seq 0 49); do python experiments/oregon_fullsample.py --seed $s; done

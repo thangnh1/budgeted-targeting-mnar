@@ -41,7 +41,7 @@ def design(X):
     return np.column_stack(cols), names
 
 
-def load(root, outcome="ohp"):
+def load(root, outcome="ohp", strat=None):
     D = f"{root}/data/raw/oregon_dl/OHIE_Public_Use_Files/OHIE_Data/"
     rd = lambda f: pd.read_stata(D + f"oregonhie_{f}_vars.dta", convert_categoricals=False)
     df = rd("descriptive").merge(rd("survey12m"), on="person_id")
@@ -52,11 +52,14 @@ def load(root, outcome="ohp"):
     T = df.treatment.astype(int).values; R = df.returned_12m.astype(int).values
     Yfull = df[y].astype(int).values
     e1 = np.full(len(df), T.mean())
+    if strat == "draw":  # lottery draw as a covariate, assignment probability by draw
+        X = np.column_stack([X, df.draw_lottery.astype(float).values])
+        e1 = df.groupby("draw_lottery").treatment.transform("mean").astype(float).values
     return dict(X=X, T=T, R=R, Y=Yfull * R, Yfull=Yfull, e1=e1, hh=df.household_id.values)
 
 
-def run_oregon(root, outcome, seed, alpha=0.1, delta=0.02, K=2, B=1000, n_jobs=4,
-               b_grid=None, g_grid=None):
+def run_oregon(root, outcome, seed, alpha=0.1, delta=0.02, K=2, B=10000, n_jobs=4,
+               b_grid=None, g_grid=None, strat=None):
     """One replication: a random 20% holdout keeps the complete outcome; the
     certification procedure runs on the remaining 80%, which sees Y only for
     survey respondents."""
@@ -65,7 +68,7 @@ def run_oregon(root, outcome, seed, alpha=0.1, delta=0.02, K=2, B=1000, n_jobs=4
     from .certify import simultaneous_lcb
     from .learners import Nuisance, crossfit_predict
     b_grid = b_grid or B_GRID; g_grid = g_grid or G_GRID
-    d = load(root, outcome); X, T, R, Yf = d["X"], d["T"], d["R"], d["Yfull"]; e = float(d["e1"][0])
+    d = load(root, outcome, strat); X, T, R, Yf = d["X"], d["T"], d["R"], d["Yfull"]; e = d["e1"]
     rng = np.random.default_rng(seed); n = len(T); perm = rng.permutation(n); nh = int(0.2 * n)
     ih, iw = perm[:nh], perm[nh:]
     Xw, Tw, Rw, Yw = X[iw], T[iw], R[iw], Yf[iw] * R[iw]
@@ -81,17 +84,17 @@ def run_oregon(root, outcome, seed, alpha=0.1, delta=0.02, K=2, B=1000, n_jobs=4
     coords = [(b, G) for b in b_grid for G in g_grid]
     eps = dkw_eps(len(cal), len(coords), delta)
     psi = np.empty((len(ev), len(coords))); hold = []
-    e_ev = np.full(len(ev), e)
+    e_ev = e[iw][ev]
     for j, (b, G) in enumerate(coords):
         s_of = lambda p: score_sb(*cate_bounds(p[1][0], p[1][1], p[0][0], p[0][1], G), b)
         rule = calibrate_threshold(s_of(pc), kc, b, eps)
         pi_ev = apply_rule(rule, s_of(pe), ke); pi_h = apply_rule(rule, s_of(ph), kh)
         psi[:, j] = worst_case_value_score(pi_ev, b, Tw[ev], Rw[ev], Yw[ev], e_ev, a1, c1, a0, c0, G)
-        hold.append((rule["kind"], float(pi_h.mean()), *ipw_adv(pi_h, b, T[ih], Yf[ih], e)))
+        hold.append((rule["kind"], float(pi_h.mean()), *ipw_adv(pi_h, b, T[ih], Yf[ih], e[ih])))
     theta, se, lcb, crit, valid = simultaneous_lcb(psi, alpha - delta, B, rng)
     q1 = ph[1][0] / (1 - ph[1][1]); q0 = ph[0][0] / (1 - ph[0][1]); naive = {}
     for b in b_grid:
-        pi = (q1 - q0) > np.quantile(q1 - q0, 1 - b); naive[str(b)] = ipw_adv(pi, b, T[ih], Yf[ih], e)
+        pi = (q1 - q0) > np.quantile(q1 - q0, 1 - b); naive[str(b)] = ipw_adv(pi, b, T[ih], Yf[ih], e[ih])
     return dict(coords=[[b, None if np.isinf(G) else G] for b, G in coords], theta=theta.tolist(),
                 lcb=np.where(np.isfinite(lcb), lcb, -1e9).tolist(), se=np.where(np.isfinite(se), se, -1).tolist(),
                 crit=float(crit), eps=float(eps), resp_rate=float(Rw.mean()), rule=[h[0] for h in hold],
